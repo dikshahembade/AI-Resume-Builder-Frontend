@@ -1,2 +1,19 @@
 # AI-Resume-Builder-Frontend
 Frontend of AI Resume builder using HTML CSS and JavaScript
+# AI Resume Builder (Frontend)
+
+## Description
+Frontend of the AI Resume Builder application.
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+
+## Features
+- Responsive UI
+- Resume form
+- User-friendly design
+
+## Author
+Diksha Hembade
