@@ -1,0 +1,57 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    color: blue;
+    margin-bottom: 10px;
+}
+
+h3 {
+    color: darkgreen;
+    margin-bottom: 8px;
+}
+
+p {
+    font-family: Arial;
+    margin: 10px;
+}
+
+div {
+    padding: 10px;
+    border: 1px solid black;
+}
+
+span {
+    color: red;
+    font-weight: bold;
+}
+
+img {
+    width: 300px;
+    height: 200px;
+    margin: 10px;
+}
+
+a {
+    color: purple;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.highlight {
+    background-color: yellow;
+}
+
+.center {
+    text-align: center;
+}
+
+#special-paragraph {
+    color: green;
+    font-size: 18px;
+}

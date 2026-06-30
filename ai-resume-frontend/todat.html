@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Builder - Template 1 With Photo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    #resumeContent {
+      width: 794px;
+      min-height: 1123px;
+      background: white;
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      border-radius: 10px;
+      font-family: Inter, system-ui;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #resumeContent, #resumeContent * { visibility: visible; }
+      .no-print { display: none !important; }
+    }
+    textarea { resize: none; }
+    .pdf-text {
+      white-space: pre-wrap; word-break: break-word;
+    }
+    #imagePreview {
+      width: 150px; height: 150px; border-radius: 100%;
+      object-fit: cover; border: 3px solid #ddd;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen py-10">
+
+<!-- TOP NAV -->
+<div class="w-full flex justify-between items-center px-10 mb-8 no-print">
+  <h1 class="text-2xl font-bold text-white">AI <span class="text-indigo-400">Resume Builder</span></h1>
+  <a class="bg-blue-600 text-white px-4 py-2 rounded-lg" href="Template.html">Back</a>
+</div>
+
+<!-- MAIN RESUME -->
+<div id="resumeContent" class="shadow-2xl">
+
+  <!-- LEFT -->
+  <div class="w-2/3 p-10 space-y-6">
+
+    <!-- NAME -->
+    <input id="name" class="text-3xl font-bold text-gray-800 w-full" placeholder="YOUR NAME">
+
+    <!-- SUMMARY -->
+    <section>
+      <div class="flex justify-between">
+        <h2 class="text-lg font-bold text-teal-700 border-b-2 border-teal-700 w-full">Professional Summary</h2>
+        <button onclick="generateSummaryAI()" class="no-print bg-purple-600 text-white px-2 py-1 rounded text-xs ml-2">AI</button>
+      </div>
+      <textarea id="summary" class="w-full border border-gray-400 rounded-md p-2 h-20"></textarea>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section>
+      <h2 class="text-lg font-bold text-teal-700 border-b-2 border-teal-700">Experience</h2>
+      <input id="jobTitle" class="border-b border-gray-400 w-full p-1" placeholder="Job Title">
+      <input id="company" class="border-b border-gray-300 w-full p-1 italic" placeholder="Company">
+      <input id="duration" class="border-b border-gray-300 w-full p-1" placeholder="2020 - Present">
+    </section>
+
+    <!-- PROJECTS -->
+    <section>
+      <div class="flex justify-between">
+        <h2 class="text-lg font-bold text-teal-700 border-b-2 border-teal-700 w-full">Projects</h2>
+        <button onclick="generateProjectsAI()" class="no-print bg-purple-600 text-white px-2 py-1 rounded text-xs">AI</button>
+      </div>
+      <textarea id="projects" class="w-full border border-gray-400 rounded-md p-2 h-28"></textarea>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <h2 class="text-lg font-bold text-teal-700 border-b-2 border-teal-700">Education</h2>
+      <input id="degree" class="border-b border-gray-400 w-full p-1" placeholder="Degree">
+      <input id="institute" class="border-b border-gray-300 w-full p-1 italic" placeholder="Institute">
+      <input id="graduationYear" class="border-b border-gray-300 w-full p-1" placeholder="Graduation Year">
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section>
+      <h2 class="text-lg font-bold text-teal-700 border-b-2 border-teal-700">Certificates</h2>
+      <textarea id="certificates" class="w-full border border-gray-400 rounded-md p-2 h-16"></textarea>
+    </section>
+
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="w-1/3 bg-teal-700 text-white p-8">
+
+    <!-- PHOTO -->
+    <section class="text-center mb-6">
+      <img id="imagePreview" src="https://via.placeholder.com/150" alt="">
+      <input id="imageInput" type="file" accept="image/*" class="no-print mt-3">
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+      <h2 class="border-b border-white pb-1 mb-3 text-lg font-semibold">Contact</h2>
+      <input id="phone" class="bg-transparent border-b border-white w-full mb-2" placeholder="Phone">
+      <input id="email" class="bg-transparent border-b border-white w-full mb-2" placeholder="Email">
+      <input id="linkedin" class="bg-transparent border-b border-white w-full mb-2" placeholder="LinkedIn">
+      <input id="address" class="bg-transparent border-b border-white w-full" placeholder="Address">
+    </section>
+
+    <!-- SKILLS -->
+    <section class="mt-4">
+      <div class="flex">
+        <h2 class="text-lg font-semibold border-b border-white w-full">Skills</h2>
+        <button onclick="generateSkillsAI()" class="no-print bg-purple-600 text-white px-2 py-1 rounded text-xs ml-2">AI</button>
+      </div>
+      <textarea id="skills" class="bg-transparent border border-white rounded-md w-full p-2 h-32"></textarea>
+    </section>
+
+  </aside>
+</div>
+
+<!-- DOWNLOAD -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 no-print">
+  <button onclick="generatePDF()" class="bg-indigo-600 text-white px-8 py-3 rounded-lg">Download PDF</button>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+let profileBase64 = "";
+
+/* -------------------------
+   IMAGE → BASE64
+------------------------- */
+document.getElementById("imageInput").addEventListener("change", function () {
+  let reader = new FileReader();
+  reader.onload = () => {
+    profileBase64 = reader.result;
+    document.getElementById("imagePreview").src = profileBase64;
+  };
+  reader.readAsDataURL(this.files[0]);
+});
+
+/* -------------------------
+   SAVE RESUME TO SQL (FINAL)
+------------------------- */
+async function saveResumeToBackend() {
+  const resumeData = {
+    name: name.value,
+    phone: phone.value,
+    email: email.value,
+    address: address.value,
+    linkedin: linkedin.value,
+    summary: summary.value,
+    skills: skills.value,
+    jobTitle: jobTitle.value,
+    company: company.value,
+    duration: duration.value,
+    projects: projects.value,
+    degree: degree.value,
+    institute: institute.value,
+    graduationYear: graduationYear.value,
+    coursework: "",
+    certificateTitle: certificates.value,
+    profileImage: profileBase64 || ""
+  };
+
+  try {
+    await fetch("http://localhost:8080/api/resumes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(resumeData)
+    });
+  } catch (e) {
+    console.log("Save failed: ", e);
+  }
+}
+
+/* -------------------------
+   PDF GENERATION
+------------------------- */
+async function generatePDF() {
+  await saveResumeToBackend();
+
+  const el = document.getElementById("resumeContent");
+  const opt = {
+    margin: 0,
+    filename: "Resume.pdf",
+    image: { type: "jpeg", quality: 1 },
+    html2canvas: { scale: 3 },
+    jsPDF: { unit: "px", format: [794, 1123] }
+  };
+
+  html2pdf().set(opt).from(el).save();
+}
+
+/* -------------------------
+   AI FUNCTIONS
+------------------------- */
+async function callAI(type) {
+  const res = await fetch("http://localhost:8080/api/ai/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      type,
+      name: name.value,
+      degree: degree.value,
+      skills: skills.value
+    })
+  });
+  return await res.text();
+}
+
+async function generateSummaryAI() { summary.value = await callAI("summary"); }
+async function generateSkillsAI() { skills.value = await callAI("skills"); }
+async function generateProjectsAI() { projects.value = await callAI("projects"); }
+</script>
+
+</body>
+</html>
