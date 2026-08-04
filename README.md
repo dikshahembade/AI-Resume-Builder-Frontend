@@ -21,5 +21,7 @@ The backend code for this project is available here:
 
 [AI-Resume-Builder](https://github.com/dikshahembade/AI-Resume-Builder)
 
+## Project Screenshots
+
 ## Author
 Diksha Hembade
