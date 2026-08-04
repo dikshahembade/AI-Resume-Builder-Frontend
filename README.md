@@ -15,5 +15,11 @@ Frontend of the AI Resume Builder application.
 - Resume form
 - User-friendly design
 
+## Backend Repository
+
+The backend code for this project is available here:
+
+[AI-Resume-Builder](https://github.com/dikshahembade/AI-Resume-Builder)
+
 ## Author
 Diksha Hembade
